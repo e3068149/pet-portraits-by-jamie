@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gallery | Pet Portraits by Jamie</title>
+        <link rel="stylesheet" href="Styles.css">
+        <link rel="icon" type="image/x-icon" href="Images/favicon.ico">
+    </head>
+
+    <body>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contactme.html">Contact me</a>
+        </nav>
+        
+        <h1>Portrait Gallery</h1>
+        <p>Here is a curated selection of my recent acrylic portraits, each hand-painted to capture the unique personality and spirit of beloved pets.</p>
+        
+        <section class="gallery-grid">
+            <figure class="art-card">
+                <img src="Images/Layla_portrait.jpg" alt="Custom acrylic portrait of Layla surrounded by flowers.">
+                <figcaption>In Loving Memory of Layla - Acrylic on Canvas</figcaption>
+            </figure>
+            <figure class="art-card">
+                <img src="Images/Sir_Franklin.jpg" alt="Custom acrylic portrait of Franklin the Pug.">
+                <figcaption>Sir Franklin the Terrible - Acrylic on Canvas</figcaption>
+            </figure>
+            <figure class="art-card">
+                <img src="Images/Poppy_portrait.jpg" alt="Custom acrylic portrait of Poppy playing.">
+                <figcaption>Poppy the Chihuahua - Acrylic on Canvas</figcaption>
+            </figure>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <p class="hero-eyebrow">Meet the Artist</p>
+                <h2>About Me</h2>
+                <p>
+                    Hi, My name is Jamie! I'm a Dallas-based artist who paints custom acrylic pet portraits on canvas. 
+                    Whether it's a playful pup, a royal pug, or a heartfelt memorial piece, I love capturing the little 
+                    expressions and quirks that make every pet family.
+                </p>
+                <p>
+                    Love what you see in the gallery? Every portrait is hand-painted from your favorite photos—reach out 
+                    below to tell me more about your beloved pet!
+                </p>
+                <a href="contactme.html" class="btn">Commission a Portrait</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Jamie Flores | Custom Pet Portraits</p>
+        </footer>
+
+        <dialog id="lightbox">
+            <button id="close-lightbox" aria-label="Close image">&times;</button>
+            <img id="lightbox-img" src="" alt="">
+        </dialog>
+
+        <script>
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const closeBtn = document.getElementById('close-lightbox');
+
+            document.querySelectorAll('.art-card img').forEach(img => {
+                img.addEventListener('click', () => {
+                    lightboxImg.src = img.src;
+                    lightboxImg.alt = img.alt;
+                    lightbox.showModal();
+                });
+            });
+
+            closeBtn.addEventListener('click', () => lightbox.close());
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.close();
+                }
+            });
+        </script>
+    </body>
+</html>
